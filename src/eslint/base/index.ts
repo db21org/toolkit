@@ -9,3 +9,4 @@ export {
   recommended,
   typescriptRecommended,
 } from "./recommended.js";
+export { importRestrictions } from "./rules.js";

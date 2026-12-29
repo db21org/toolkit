@@ -373,7 +373,7 @@ __metadata:
     rxjs: "npm:7.8.2"
     tsup: "npm:^8.5.1"
     typescript: "npm:~6.0.3"
-    typescript-eslint: "npm:^8.61.1"
+    typescript-eslint: "npm:^8.71.2"
     vitest: "npm:^4.1.10"
     zod: "npm:4.4.3"
   peerDependencies:
@@ -5785,7 +5785,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript-eslint@npm:^8.61.1":
+"typescript-eslint@npm:^8.71.2":
   version: 8.71.2
   resolution: "typescript-eslint@npm:8.71.2"
   dependencies:

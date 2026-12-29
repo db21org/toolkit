@@ -217,7 +217,7 @@
     "jscpd": "5.4.2",
     "node-plop": "^0.32.3",
     "reflect-metadata": "0.2.2",
-    "typescript-eslint": "^8.61.1"
+    "typescript-eslint": "^8.71.2"
   },
   "peerDependencies": {
     "@keyv/redis": ">=5.1.6 <6",
