@@ -9,6 +9,8 @@
     "jsx": "react-jsx",
     "types": ["node", "vitest", "react", "react-dom"],
     "paths": {
+      "@db21/toolkit/cache": ["./src/cache/index.ts"],
+      "@db21/toolkit/cache/redis": ["./src/cache/redis.ts"],
       "@db21/toolkit/utils": ["./src/utils/index.ts"],
       "@db21/toolkit/money": ["./src/money/index.ts"],
       "@db21/toolkit/feature-kit": ["./src/feature-kit/core/index.ts"],

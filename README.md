@@ -22,6 +22,9 @@ repository, not for consuming the package.
 
 ## Quick start
 
+Optional transient caching: [cache, Redis and Nest adapters](docs/cache.md).
+Core `@db21/toolkit/cache` requires no Redis or Nest hosts.
+
 ```ts
 import { createMoney } from "@db21/toolkit/money";
 import { assert } from "@db21/toolkit/utils";
@@ -149,7 +152,9 @@ endpoint, keep this local, and stop with Ctrl+C.
 
 Install the optional peer dependencies used by your integration:
 
-- **Utilities, money, or Feature Kit core:** no integration peers required.
+- **Utilities, money, cache core, or Feature Kit core:** no integration peers required.
+- **Redis cache:** `@keyv/redis >=5.1.6 <6` and `keyv >=5.6 <6`.
+- **Nest cache:** Redis hosts plus `@nestjs/common >=11.1.28 <12` and normal Nest peers.
 - **Domain events:** Zod `^4.4.3`.
 - **Prisma outbox runtime:** `@prisma/client >=7.8 <8` and PostgreSQL; the schema
   configuration helper needs no Prisma runtime peer.
@@ -171,13 +176,16 @@ side-effect-free in your bundler configuration.
 
 ## Entry points and compatibility
 
-Utilities, money, events, and Prisma outbox entries support ESM and CommonJS. Feature Kit and JavaScript tooling
+Utilities, money, cache (including Redis/Nest), events, and Prisma outbox entries support ESM and CommonJS. Feature Kit and JavaScript tooling
 entries are ESM-only. Type declarations are included.
 
 | Subpath                                                                                 | Purpose                                                      |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `@db21/toolkit/utils`                                                                   | Assertions, predicates, `Maybe`, and waiting helpers         |
 | `@db21/toolkit/money`                                                                   | Decimal-backed money primitives                              |
+| `@db21/toolkit/cache`                                                                   | Deadline-bounded transient cache core                        |
+| `@db21/toolkit/cache/redis`                                                             | Optional Keyv/Redis adapter                                  |
+| `@db21/toolkit/nestjs/cache`                                                            | Optional Nest cache module and lifecycle                     |
 | `@db21/toolkit/events`                                                                  | Versioned event schemas, definitions, and typed registries   |
 | `@db21/toolkit/prisma/outbox`                                                           | Transactional outbox model extension                         |
 | `@db21/toolkit/prisma/outbox/config`                                                    | Canonical outbox schema composition for Prisma configuration |
@@ -210,6 +218,7 @@ factories when you do not want the entire shared profile. See
 ## Documentation
 
 - [Utilities](docs/utils.md)
+- [Transient cache, Redis and Nest](docs/cache.md)
 - [Money policies and conversion behavior](docs/money.md)
 - [Domain events](docs/events.md)
 - [Prisma PostgreSQL outbox](docs/prisma-outbox.md)

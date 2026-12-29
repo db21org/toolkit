@@ -39,13 +39,18 @@ try {
   // Install only the artifact and explicit integration hosts, outside this checkout.
   // Source aliases, unpublished files and root devDependencies cannot rescue it.
   const hostPackages = [
+    "@keyv/redis",
+    "@nestjs/common",
     "@prisma/client",
     "@types/node",
     "@types/react",
     "dependency-cruiser",
     "eslint",
     "graphql",
+    "keyv",
     "react",
+    "reflect-metadata",
+    "rxjs",
     "typescript",
     "zod",
   ];
