@@ -6,10 +6,27 @@ This document describes the rules exported by `@db21/toolkit/eslint/base` and sh
 
 Shared plugins and readability rules live in the base presets. Both
 `javascriptRecommended` and `typescriptRecommended` compose the same shared policy.
-The base `react` export is an overlay: use it after `recommended`, not alone.
-`@db21/toolkit/eslint/react` and the Expo preset already compose the common preset
-before React-specific rules. Astro also composes the common preset for JS/TS files;
-its `.astro` files use a separate parser and policy overlay.
+All framework presets inherit the common repository rules for supported source
+files. The `react` export of `eslint/base` alone is an overlay. Use the complete
+`eslint/react` preset for ordinary React projects.
+
+- The common TypeScript policy permits decorated or static-only classes and
+  ignores unused parameters beginning with an underscore.
+- NestJS adds module and utility conventions.
+- React and Expo apply the component documentation policy and a 150-line function
+  limit in TSX. Component descriptions replace parameter and return tags. Ordinary
+  TypeScript helpers retain the 60-line limit and standard JSDoc requirements.
+- Expo adds router restrictions. The navigation hook keeps the shared import
+  restrictions and may import the router directly.
+- Astro components inherit TypeScript rules in frontmatter and template expressions.
+  Include `.astro` files in the nearest `tsconfig.json` (for example via `**/*`).
+  The Astro parser uses project lookup and the Astro processor extracts client scripts.
+  Toolkit requires typescript-eslint 8.71.2 or newer in the 8.x series so typed
+  promise checks can handle top-level returns such as Astro redirects.
+
+The preset inheritance test compares effective ESLint severities and options against
+the base and common policies. Cover new presets there and document intentional
+framework exceptions here.
 
 Flat config replaces rule options rather than merging them. Specialized presets
 therefore explicitly combine inherited `no-restricted-syntax` selectors with their

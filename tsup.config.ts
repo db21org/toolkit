@@ -6,6 +6,15 @@ import { defineConfig } from "tsup";
 const root = import.meta.dirname;
 const sourceRoot = resolve(root, "src");
 const outputRoot = resolve(root, "dist");
+const runtimeEntries = {
+  "cache/index": "src/cache/index.ts",
+  "cache/redis": "src/cache/redis.ts",
+  "nestjs/cache/index": "src/nestjs/cache/index.ts",
+  "prisma/outbox/index": "src/prisma/outbox/index.ts",
+  "events/index": "src/events/index.ts",
+  "utils/index": "src/utils/index.ts",
+  "money/index": "src/money/index.ts",
+};
 
 // Authored configs and their declarations are already publishable ESM files.
 const copyConfigs = (directory: string): void => {
@@ -35,13 +44,6 @@ export default defineConfig(() => {
     target: "es2022",
     tsconfig: "tsconfig.build.json",
     outDir: outputRoot,
-  };
-
-  const runtimeEntries = {
-    "prisma/outbox/index": "src/prisma/outbox/index.ts",
-    "events/index": "src/events/index.ts",
-    "utils/index": "src/utils/index.ts",
-    "money/index": "src/money/index.ts",
   };
 
   return [

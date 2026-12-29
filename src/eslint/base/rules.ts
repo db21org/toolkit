@@ -115,6 +115,16 @@ const commonRestrictedSyntax = [
   },
 ];
 
+export const importRestrictions = {
+  patterns: [
+    {
+      group: ["../../*", "../../../*", "../../../../*", "../../../../../*"],
+      message:
+        "Avoid multi-level parent imports. Move related files closer together or use a meaningful path alias/module boundary.",
+    },
+  ],
+};
+
 export const commonRules = {
   "brace-style": ["error", "1tbs", { allowSingleLine: false }],
   curly: ["error", "all"],
@@ -139,18 +149,7 @@ export const commonRules = {
     "error",
     { max: MAX_FUNCTION_LINES, skipBlankLines: true, skipComments: true },
   ],
-  "no-restricted-imports": [
-    "error",
-    {
-      patterns: [
-        {
-          group: ["../../*", "../../../*", "../../../../*", "../../../../../*"],
-          message:
-            "Avoid multi-level parent imports. Move related files closer together or use a meaningful path alias/module boundary.",
-        },
-      ],
-    },
-  ],
+  "no-restricted-imports": ["error", importRestrictions],
   "no-restricted-syntax": ["error", ...commonRestrictedSyntax],
   "padding-line-between-statements": [
     "error",

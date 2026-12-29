@@ -4,16 +4,23 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { URL } from "node:url";
 
+import { TransientCache } from "@db21/toolkit/cache";
 import { createRegistry, defineEvent } from "@db21/toolkit/events";
 import { Application, inspectModule, Module } from "@db21/toolkit/feature-kit";
 import { reactProvider } from "@db21/toolkit/feature-kit/react";
 import { createMoney, serializeMoney } from "@db21/toolkit/money";
+import { TransientCache as NestCache } from "@db21/toolkit/nestjs/cache";
 import { outboxExtension } from "@db21/toolkit/prisma/outbox";
 import { isEmpty } from "@db21/toolkit/utils";
 import { z } from "zod";
 
 const require = createRequire(import.meta.url);
 
+assert.equal(NestCache, TransientCache);
+assert.equal(
+  require("@db21/toolkit/nestjs/cache").TransientCache,
+  require("@db21/toolkit/cache").TransientCache,
+);
 assert.equal(typeof outboxExtension, "function");
 assert.equal(
   typeof require("@db21/toolkit/prisma/outbox").outboxExtension,

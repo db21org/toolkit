@@ -1,3 +1,4 @@
+import { importRestrictions } from "@db21/toolkit/eslint/base";
 import { createReactEslintConfig } from "@db21/toolkit/feature-kit/conventions/react/eslint";
 
 import { createFeatureGraphqlPlugin } from "./expo/feature-graphql.mjs";
@@ -137,10 +138,19 @@ const createNavigationConfig = (sourceRoot, navigationHook) => [
     plugins: reactConfig.plugins,
     rules: {
       ...reactHookRules,
+      "no-restricted-syntax": ["error", ...expoRestrictedSyntax],
+    },
+  },
+  {
+    files: [`${sourceRoot}/**/*.{ts,tsx}`],
+    ignores: [navigationHook.file],
+    rules: {
       "no-restricted-imports": [
         "error",
         {
+          ...importRestrictions,
           paths: [
+            ...(importRestrictions.paths ?? []),
             {
               importNames: ["useRouter"],
               message: `Use ${navigationHook.name} from ${navigationHook.importSource} as the configured navigation entry point.`,
@@ -149,12 +159,7 @@ const createNavigationConfig = (sourceRoot, navigationHook) => [
           ],
         },
       ],
-      "no-restricted-syntax": ["error", ...expoRestrictedSyntax],
     },
-  },
-  {
-    files: [navigationHook.file],
-    rules: { "no-restricted-imports": "off" },
   },
 ];
 

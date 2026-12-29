@@ -1,0 +1,15 @@
+---
+const active = true;
+const pending = false;
+if (!active) {
+  return Astro.redirect("/");
+}
+if (pending) {
+  throw new Error("failed");
+}
+const label = active ? "first" : pending ? "second" : "third";
+const read = async () => label;
+read();
+---
+
+<main>{active ? label : pending ? "second" : "third"}</main>
